@@ -46,6 +46,34 @@ public actor KiwiSystem {
     }
     
     public func initializePaths() {
+        struct GameBoySystemFile {
+            let `extension`, name: String
+            
+            var concat: String {
+                "\(name).\(`extension`)"
+            }
+        }
+        
+        let filesWithExtensions = [
+            GameBoySystemFile(extension: "bin", name: "cgb_boot"),
+            GameBoySystemFile(extension: "bin", name: "dmg_boot"),
+            GameBoySystemFile(extension: "bin", name: "sgb_boot"),
+            GameBoySystemFile(extension: "bin", name: "sgb2_boot")
+        ]
+        
+        for filesWithExtension in filesWithExtensions {
+            if let url = Bundle.main.url(forResource: filesWithExtension.name, withExtension: filesWithExtension.`extension`, subdirectory: "system_files/gameboy") {
+                let to = URL.documentsDirectory.appending(component: "Kiwi").appending(component: "system_data").appending(component: filesWithExtension.concat)
+                if !fileManager.fileExists(atPath: to.path) {
+                    do {
+                        try fileManager.copyItem(at: url, to: to)
+                    } catch {
+                        print(#file, #function, #line, error, error.localizedDescription)
+                    }
+                }
+            }
+        }
+        
         kiwi.initialize_paths()
     }
     

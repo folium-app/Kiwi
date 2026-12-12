@@ -158,6 +158,7 @@ void kiwi::start(void) {
 
 void kiwi::stop(void) {
     cntnr_k.emulator->Stop(false, true);
+    cntnr_k.sink->Stop();
     
     cntnr_k.thread.request_stop();
     if (cntnr_k.thread.joinable())
